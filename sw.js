@@ -1,6 +1,6 @@
 /* عدّاد نقاط الورق — Service Worker
    يعمل التطبيق بالكامل بدون إنترنت بعد أول زيارة */
-const CACHE = "card-scorer-v2";
+const CACHE = "card-scorer-v3";
 
 /* ملفات الواجهة الأساسية */
 const ASSETS = [

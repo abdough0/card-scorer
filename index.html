@@ -144,15 +144,14 @@
   }
   .name-row:focus-within{border-color:rgba(230,182,76,.55);box-shadow:0 0 0 3px rgba(230,182,76,.15)}
   .avatar{
-    width:34px;height:34px;border-radius:11px;flex:none;display:grid;place-items:center;
-    font-weight:800;font-size:14px;color:var(--gold-ink);
-    background:linear-gradient(160deg, var(--gold-2), var(--gold));
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+    width:34px;height:34px;border-radius:12px;flex:none;display:block;overflow:hidden;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 2px 6px rgba(0,0,0,.25);
+    cursor:pointer;padding:0;
+    transition:transform .13s var(--ease), border-color .2s var(--ease);
   }
-  .avatar.dim{
-    color:var(--muted);background:rgba(255,255,255,.07);box-shadow:none;
-    border:1px solid var(--line);
-  }
+  .avatar:active{transform:scale(.93)}
+  .avatar svg{width:100%;height:100%;display:block}
   .name-row input{
     flex:1;min-width:0;background:transparent;border:0;outline:none;
     color:var(--cream);font:inherit;font-size:16px;font-weight:600;
@@ -289,10 +288,12 @@
   .rank.silver{background:linear-gradient(160deg,#eef3f4,#a9bcc1);color:#1d2628;border-color:transparent}
   .rank.bronze{background:linear-gradient(160deg,#f2cda6,#c88a51);color:#2a1a0b;border-color:transparent}
   .avatar.sm{
-    width:28px;height:28px;border-radius:9px;font-size:12.5px;position:relative;z-index:1;
-    color:var(--gold-2);background:rgba(230,182,76,.1);border:1px solid rgba(230,182,76,.22);
-    box-shadow:none;
+    width:30px;height:30px;border-radius:10px;position:relative;z-index:1;
+    border-color:rgba(255,255,255,.22);
   }
+  .avatar.lead{border-color:rgba(230,182,76,.65);box-shadow:0 0 0 2px rgba(230,182,76,.18), inset 0 1px 0 rgba(255,255,255,.14)}
+  .pod-av{width:26px;height:26px;border-radius:9px;overflow:hidden;flex:none;border:1px solid rgba(255,255,255,.18)}
+  .pod-av svg{width:100%;height:100%;display:block}
 
   .p-main{min-width:0;position:relative;z-index:1}
   .p-name{
@@ -776,6 +777,81 @@
     return sp;
   }
 
+  /* ===== صور كرتونية للاعبين (SVG داخلية تعمل بدون إنترنت) ===== */
+  var AVATARS = [
+    { bg:"#1f5c46", skin:"#f2c9a4", hair:"#2b2118", style:"short",    shirt:"#3f7fbf" },
+    { bg:"#4a2f6b", skin:"#d9a06b", hair:"#171310", style:"curly",    shirt:"#3aa06b" },
+    { bg:"#5c3a1f", skin:"#c98a5a", hair:"#241a12", style:"beard",    shirt:"#d9a03c" },
+    { bg:"#6b2450", skin:"#f0c39c", hair:"#c2517f", style:"hijab",    shirt:"#2f8f90" },
+    { bg:"#1f3f6b", skin:"#e2b189", hair:"#2d2118", style:"cap",      shirt:"#c0483f" },
+    { bg:"#2f5c1f", skin:"#f6d3b0", hair:"#4a3320", style:"side",     shirt:"#7a5cc0", glasses:true },
+    { bg:"#6b4a1f", skin:"#8d5a3b", hair:"#1b1512", style:"bald",     shirt:"#e07a3c", beard:true },
+    { bg:"#5c1f2f", skin:"#d99b6b", hair:"#3a241a", style:"long",     shirt:"#c04a6b" },
+    { bg:"#1f5c5c", skin:"#f2c9a4", hair:"#6b4a2a", style:"ponytail", shirt:"#4a9c8c" },
+    { bg:"#3f3f5c", skin:"#e8bd96", hair:"#b9b9b9", style:"short",    shirt:"#5c6b7a", glasses:true, beard:true, old:true }
+  ];
+  function shade(hex,k){
+    var n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+    r=Math.max(0,Math.min(255,Math.round(r*k)));g=Math.max(0,Math.min(255,Math.round(g*k)));b=Math.max(0,Math.min(255,Math.round(b*k)));
+    return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
+  }
+  function avatarSvg(i,cls){
+    var a=AVATARS[i%AVATARS.length], dark=shade(a.skin,0.88);
+    var o='<svg viewBox="0 0 48 48" class="'+(cls||"av")+'" aria-hidden="true">';
+    o+='<rect width="48" height="48" fill="'+a.bg+'"/>';
+    o+='<circle cx="24" cy="20" r="17" fill="rgba(255,255,255,.06)"/>';
+    if(a.style==="hijab"){
+      o+='<path d="M24 5.5c-9.2 0-14.4 6.4-14.4 15 0 5.6 1.4 9.8 3.6 13.4 1.4 2.2 3 3.4 4.6 3.4h12.4c1.6 0 3.2-1.2 4.6-3.4 2.2-3.6 3.6-7.8 3.6-13.4 0-8.6-5.2-15-14.4-15z" fill="'+a.hair+'"/>';
+    }
+    o+='<path d="M4.5 48c0-8.8 8.6-13.6 19.5-13.6S43.5 39.2 43.5 48z" fill="'+a.shirt+'"/>';
+    o+='<path d="M19.5 36.2c1.7 2.6 3.2 3.7 4.5 3.7s2.8-1.1 4.5-3.7" stroke="rgba(255,255,255,.3)" stroke-width="1.7" fill="none" stroke-linecap="round"/>';
+    o+='<rect x="20.3" y="27.5" width="7.4" height="8.2" rx="3.5" fill="'+dark+'"/>';
+    o+='<ellipse cx="24" cy="21.6" rx="9.5" ry="10.2" fill="'+a.skin+'"/>';
+    if(a.style!=="hijab"){
+      o+='<circle cx="14.6" cy="22.4" r="2.1" fill="'+a.skin+'"/><circle cx="33.4" cy="22.4" r="2.1" fill="'+a.skin+'"/>';
+    }
+    if(a.style==="short"||a.style==="side"){
+      o+= a.style==="side"
+        ? '<path d="M14.8 17.6c1.2-5 4.6-7.6 9.2-7.6 4.9 0 8.4 2.9 9.3 8.2-2.4-1.7-5.4-2.6-9.3-2.6-3.6 0-6.7.8-9.2 2z" fill="'+a.hair+'"/>'
+        : '<path d="M14.7 18.4c.6-5.6 4.3-8.6 9.3-8.6s8.7 3 9.3 8.6c-2.6-2.1-5.6-3.1-9.3-3.1s-6.7 1-9.3 3.1z" fill="'+a.hair+'"/>';
+    }
+    if(a.style==="curly"){
+      o+='<g fill="'+a.hair+'"><circle cx="17" cy="14.6" r="4.2"/><circle cx="24" cy="12.2" r="4.6"/><circle cx="31" cy="14.6" r="4.2"/><circle cx="15.4" cy="19.6" r="2.6"/><circle cx="32.6" cy="19.6" r="2.6"/></g>';
+    }
+    if(a.style==="beard"){
+      o+='<path d="M14.9 17.8c.9-5.2 4.4-8 9.1-8s8.2 2.8 9.1 8c-2.4-2-5.5-3-9.1-3s-6.7 1-9.1 3z" fill="'+a.hair+'"/>';
+    }
+    if(a.style==="bald"){
+      o+='<ellipse cx="20.4" cy="14.4" rx="3.6" ry="2.2" fill="rgba(255,255,255,.22)" transform="rotate(-18 20.4 14.4)"/>';
+    }
+    if(a.style==="long"){
+      o+='<path d="M13.6 24.6c-1.6-8.6 2.8-15.2 10.4-15.2s12 6.6 10.4 15.2c-.5-4.6-1.8-7.4-3.4-8.6-1.6-1.3-4-2-7-2s-5.4.7-7 2c-1.6 1.2-2.9 4-3.4 8.6z" fill="'+a.hair+'"/>';
+      o+='<path d="M14.2 24c-.8 4 .2 7.4 2 9.6M33.8 24c.8 4-.2 7.4-2 9.6" stroke="'+a.hair+'" stroke-width="3.4" stroke-linecap="round" fill="none"/>';
+    }
+    if(a.style==="ponytail"){
+      o+='<path d="M14.7 18.4c.6-5.6 4.3-8.6 9.3-8.6s8.7 3 9.3 8.6c-2.6-2.1-5.6-3.1-9.3-3.1s-6.7 1-9.3 3.1z" fill="'+a.hair+'"/>';
+      o+='<circle cx="34.6" cy="18.6" r="3.6" fill="'+a.hair+'"/><path d="M34 21.5c1.6 3 1.2 5.6-.6 7.4" stroke="'+a.hair+'" stroke-width="3.2" stroke-linecap="round" fill="none"/>';
+    }
+    if(a.style==="cap"){
+      o+='<path d="M14.4 18.6c0-6.2 4.4-9.8 9.6-9.8s9.6 3.6 9.6 9.8z" fill="'+shade(a.shirt,1.1)+'"/>';
+      o+='<path d="M33.4 18.2h5.2c1.2 0 1.8.7 1.8 1.6 0 1.1-.8 1.7-2 1.7h-5z" fill="'+shade(a.shirt,0.8)+'"/>';
+      o+='<circle cx="24" cy="9.8" r="1.4" fill="'+shade(a.shirt,0.8)+'"/>';
+    }
+    if(a.beard||a.style==="beard"){
+      o+='<path d="M14.8 20.4c.2 7.6 4.2 11.8 9.2 11.8s9-4.2 9.2-11.8c-1.6 4.4-4.6 6.4-9.2 6.4s-7.6-2-9.2-6.4z" fill="'+a.hair+'" opacity=".92"/>';
+    }
+    o+='<path d="M18.4 18.9h3.2M26.4 18.9h3.2" stroke="'+(a.old?"#eaeaea":"#2a2118")+'" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>';
+    o+='<ellipse cx="20.2" cy="21.9" rx="1.35" ry="1.6" fill="#231c16"/>';
+    o+='<ellipse cx="27.8" cy="21.9" rx="1.35" ry="1.6" fill="#231c16"/>';
+    o+='<circle cx="20.6" cy="21.4" r=".48" fill="#fff" opacity=".9"/><circle cx="28.2" cy="21.4" r=".48" fill="#fff" opacity=".9"/>';
+    o+='<path d="M20.8 26.5c1.2 1.7 5.2 1.7 6.4 0" stroke="'+(a.beard?"#6d3327":"#8a4436")+'" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
+    if(a.glasses){
+      o+='<g fill="none" stroke="#20303a" stroke-width="1.5" opacity=".92"><rect x="16.2" y="19.6" width="7.2" height="5.6" rx="2.4"/><rect x="24.6" y="19.6" width="7.2" height="5.6" rx="2.4"/><path d="M23.4 22.2h1.2M16.2 21.4h-1.8M31.8 21.4h1.8"/></g>';
+    }
+    o+='</svg>';
+    return o;
+  }
+
   /* ---------- أدوات ---------- */
   function toast(msg){
     var t = el("toast");
@@ -791,12 +867,38 @@
   }
   function ar(n){ return String(n).replace("-", "−"); }
 
+  // عنصر الصورة الكرتونية للاعب (الضغط يبدّل الصورة)
+  function makeAvatar(idx, small, clickable){
+    var p = state.players[idx] || {};
+    var el2 = document.createElement("div");
+    var av = (typeof p.av === "number") ? p.av : (idx % AVATARS.length);
+    el2.className = "avatar" + (small ? " sm" : "");
+    var leader = !state.started ? false : (state.players.every(function(x){ return x.total === state.players[0].total; }) ? false : rankedIndices()[0] === idx);
+    if(leader) el2.classList.add("lead");
+    el2.innerHTML = avatarSvg(av);
+    if(clickable !== false){
+      el2.title = "اضغط لتغيير الصورة";
+      el2.addEventListener("click", function(e){
+        e.stopPropagation();
+        if(!state.players[idx]) return;
+        state.players[idx].av = ((state.players[idx].av || 0) + 1) % AVATARS.length;
+        save();
+        if(state.started) render(); else buildNameInputs();
+        buzz(8);
+      });
+    }
+    return el2;
+  }
+
   function ensurePlayers(){
     var n = state.count;
-    while(state.players.length < n) state.players.push({ name:"", total:0, r:0, last:null });
+    while(state.players.length < n) state.players.push({ name:"", total:0, r:0, last:null, av: state.players.length % AVATARS.length });
     if(state.players.length > n) state.players = state.players.slice(0, n);
     if(state.roundWinner !== null && state.roundWinner >= n) state.roundWinner = null;
-    state.players.forEach(function(p){ if(typeof p.r !== "number") p.r = 0; });
+    state.players.forEach(function(p,i){
+      if(typeof p.r !== "number") p.r = 0;
+      if(typeof p.av !== "number") p.av = i % AVATARS.length;
+    });
   }
   function rankedIndices(){
     var idx = state.players.map(function(p,i){ return i; });
@@ -829,7 +931,8 @@
           name: String(p.name || ""),
           total: Number(p.total) || 0,
           r: Number(p.r) || 0,
-          last: (p.last === null || p.last === undefined) ? null : Number(p.last)
+          last: (p.last === null || p.last === undefined) ? null : Number(p.last),
+          av: (typeof p.av === "number") ? p.av : null
         };
       });
       state.started = !!d.started;
@@ -868,9 +971,7 @@
     for(var i=0;i<state.count;i++){
       var row = document.createElement("div");
       row.className = "name-row";
-      var av = document.createElement("div");
-      av.className = "avatar" + ((state.players[i] && state.players[i].name) ? "" : " dim");
-      av.textContent = (state.players[i] && state.players[i].name) ? initial(state.players[i].name) : (i+1);
+      var av = makeAvatar(i, false, true);
       var inp = document.createElement("input");
       inp.type = "text";
       inp.maxLength = 16;
@@ -881,12 +982,6 @@
         var idx = +e.target.getAttribute("data-i");
         if(!state.players[idx]) state.players[idx] = {name:"", total:0, r:0, last:null};
         state.players[idx].name = e.target.value;
-        var a = e.target.previousSibling;
-        if(a){
-          var v = e.target.value.trim();
-          a.textContent = v ? initial(v) : (idx+1);
-          a.classList.toggle("dim", !v);
-        }
       });
       row.appendChild(av);
       row.appendChild(inp);
@@ -963,9 +1058,7 @@
       rk.textContent = rank + 1;
 
       /* --- أفاتار بالحرف الأول --- */
-      var av = document.createElement("div");
-      av.className = "avatar sm";
-      av.textContent = p.name ? initial(p.name) : "?";
+      var av = makeAvatar(idx, true, true);
 
       /* --- الاسم + النقاط --- */
       var main = document.createElement("div");
@@ -1121,7 +1214,7 @@
       roundWinner: state.roundWinner,
       multiplier: state.multiplier,
       history: state.history.slice(),
-      players: state.players.map(function(p){ return {name:p.name, total:p.total, r:p.r, last:p.last}; })
+      players: state.players.map(function(p){ return {name:p.name, total:p.total, r:p.r, last:p.last, av:p.av}; })
     });
     if(undoStack.length > 30) undoStack.shift();
 
@@ -1163,7 +1256,7 @@
     state.roundWinner = s.roundWinner;
     if(typeof s.multiplier === "number") state.multiplier = s.multiplier;
     if(Array.isArray(s.history)) state.history = s.history.slice();
-    state.players = s.players.map(function(p){ return {name:p.name, total:p.total, r:p.r, last:p.last}; });
+    state.players = s.players.map(function(p){ return {name:p.name, total:p.total, r:p.r, last:p.last, av:p.av}; });
     save(); render();
     toast("تم التراجع عن آخر جولة");
     buzz(11);
@@ -1204,6 +1297,10 @@
       pr.className = "pod-rank" + (isHelmet ? "" : i===0?" gold":i===1?" silver":i===2?" bronze":"");
       pr.textContent = i + 1;
 
+      var avEl = document.createElement("div");
+      avEl.className = "pod-av";
+      avEl.innerHTML = avatarSvg(typeof p.av === "number" ? p.av : 0);
+
       var nm = document.createElement("div");
       nm.className = "pod-name"; nm.textContent = p.name;
 
@@ -1215,6 +1312,7 @@
       pt.className = "pod-pts"; pt.textContent = ar(p.total);
 
       row.appendChild(pr);
+      row.appendChild(avEl);
       row.appendChild(nm);
       row.appendChild(rc);
       if(isHelmet) row.appendChild(helmetNode());
