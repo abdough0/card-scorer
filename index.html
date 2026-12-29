@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#04211a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="عدّاد الورق">
-<meta name="application-name" content="عدّاد الورق">
+<meta name="apple-mobile-web-app-title" content="RAMMY">
+<meta name="application-name" content="RAMMY BOUBRAK">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="description" content="عدّاد نقاط ألعاب الورق: 3 إلى 6 لاعبين، جولات، علامة R، نتائج مضاعفة ×2 وسجل جولات — يعمل بدون إنترنت.">
+<meta name="description" content="RAMMY BOUBRAK — عدّاد نقاط ألعاب الورق: 3 إلى 6 لاعبين، جولات، علامة R، نتائج مضاعفة ×2 وسجل جولات — يعمل بدون إنترنت.">
 <meta name="msapplication-TileColor" content="#04211a">
-<title>عدّاد نقاط الورق</title>
+<title>RAMMY BOUBRAK</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
@@ -503,6 +503,17 @@
   .step svg{width:15px;height:15px;vertical-align:-2px;color:var(--gold-2)}
   .step b{color:var(--gold-2)}
 
+  /* إمضاء صغير جداً أسفل التطبيق */
+  .signature{
+    flex:none;text-align:center;padding:6px 0 2px;
+    font-size:9.5px;font-weight:600;letter-spacing:.15px;line-height:1.4;
+    color:rgba(246,242,231,.42);
+  }
+  .signature b{
+    font-weight:800;color:rgba(246,242,231,.62);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.2px;
+  }
+
   /* ==========================================================
      التنبيهات
      ========================================================== */
@@ -559,7 +570,7 @@
           <path d="M16 18.4v2.1M14.4 21.9h3.2" stroke="#e6b64c" stroke-width="1.3" stroke-linecap="round"/>
         </svg>
       </div>
-      <h1>عدّاد نقاط الورق</h1>
+      <h1 dir="ltr">RAMMY BOUBRAK</h1>
       <div class="tagline">
         <span class="tag">الأقل نقاطاً هو المتصدر</span>
         <span class="tag"><b>R</b> لفائز كل جولة</span>
@@ -600,7 +611,7 @@
             <path d="M16 17.2v1.9M14.6 20.4h2.8" stroke="#f8dc9b" stroke-width="1.2" stroke-linecap="round"/>
           </svg>
         </div>
-        <span>عدّاد نقاط الورق</span>
+        <span dir="ltr">RAMMY BOUBRAK</span>
       </div>
       <button class="icon-btn" id="menuBtn" aria-label="القائمة">
         <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>
@@ -636,6 +647,8 @@
       </div>
     </div>
   </section>
+
+  <footer class="signature">طور من طرف <b>Abdou_gh</b></footer>
 </div>
 
 <!-- ========================= القائمة ========================= -->
