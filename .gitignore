@@ -1,0 +1,12 @@
+# مخلفات التشغيل والبناء
+.cache/
+.local/
+.npm/
+.node_modules/
+node_modules/
+dist/
+build/
+out/
+*.zip
+.DS_Store
+Thumbs.db
